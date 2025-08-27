@@ -1,0 +1,6 @@
+# Legacy requirements.txt - Generated from pyproject.toml
+# This file is generated for Azure App Service compatibility
+# Use 'uv export --format requirements-txt --no-hashes --output-file requirements.txt' to update
+
+# Note: Use 'uv add <package>' to add new dependencies
+# Main dependency management is in pyproject.toml

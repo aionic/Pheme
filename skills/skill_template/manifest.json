@@ -1,0 +1,52 @@
+{
+  "name": "SkillTemplate",
+  "description": "A template for creating new Semantic Kernel skills.",
+  "version": "0.1.0",
+  "author": "Agentic News Team",
+  "license": "MIT",
+  "type": "CORE",
+  "tags": ["template", "example"],
+  "entry_point": "skill.py",
+  "parameters": [
+    {
+      "name": "input",
+      "description": "The primary input for the skill.",
+      "type": "string",
+      "required": true,
+      "default_value": ""
+    },
+    {
+      "name": "api_key",
+      "description": "API key for external services, if needed.",
+      "type": "string",
+      "required": false,
+      "is_secret": true
+    }
+  ],
+  "output": {
+    "type": "string",
+    "description": "The result of the skill's execution."
+  },
+  "dependencies": {
+    "python": ">=3.11",
+    "packages": [
+      "requests>=2.31.0"
+    ]
+  },
+  "permissions": {
+    "network_access": true,
+    "filesystem_access": "read-only",
+    "allowed_endpoints": [
+      "https://api.example.com"
+    ]
+  },
+  "cost": {
+    "model": "gpt-4o-mini",
+    "estimated_tokens_per_run": 50,
+    "max_cost_per_run": 0.001
+  },
+  "testing": {
+    "test_file": "test_skill.py",
+    "coverage_threshold": 90
+  }
+}

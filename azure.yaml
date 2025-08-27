@@ -1,0 +1,47 @@
+name: agentic-news
+metadata:
+  template: agentic-news@0.1.0
+
+# Azure Developer CLI configuration
+# https://docs.microsoft.com/azure/developer/azure-developer-cli/
+
+infra:
+  provider: bicep
+  path: infra
+
+services:
+  # Main application service
+  news-orchestrator:
+    language: python
+    host: containerapp
+    path: src
+
+  # Function app for timer triggers
+  news-scheduler:
+    language: python
+    host: function
+    path: functions
+
+# Environment configuration
+environments:
+  dev:
+    services:
+      news-orchestrator:
+        config:
+          AZURE_ENV_NAME: ${AZURE_ENV_NAME}
+          ENVIRONMENT: development
+      news-scheduler:
+        config:
+          AZURE_ENV_NAME: ${AZURE_ENV_NAME}
+          ENVIRONMENT: development
+
+  prod:
+    services:
+      news-orchestrator:
+        config:
+          AZURE_ENV_NAME: ${AZURE_ENV_NAME}
+          ENVIRONMENT: production
+      news-scheduler:
+        config:
+          AZURE_ENV_NAME: ${AZURE_ENV_NAME}
+          ENVIRONMENT: production
